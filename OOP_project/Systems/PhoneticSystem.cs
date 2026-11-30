@@ -71,7 +71,6 @@ namespace OOP_project.Systems
                 .ToList();
 
             using var connection = _database.GetConnection();
-            connection.Open();
 
             using var transaction = connection.BeginTransaction();
 

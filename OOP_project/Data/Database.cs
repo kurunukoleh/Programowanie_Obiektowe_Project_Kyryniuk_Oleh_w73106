@@ -617,7 +617,7 @@ namespace OOP_project.Data
         {
             string[] allowedTables =
             {
-        "AlphabetLibrary",
+        "AlphabetSymbols",
         "Affixes"
     };
 

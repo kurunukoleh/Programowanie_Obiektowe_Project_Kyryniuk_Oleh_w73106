@@ -1,0 +1,136 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="OOP_project.Models.AffixModel">
+    <Position X="4" Y="4" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>ABAAAAAAAAAAAAAAAABAAACAAAAAAAABAAAAAAIAAAA=</HashCode>
+      <FileName>Models\AffixModel.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="OOP_project.Models.AlphabetLetter">
+    <Position X="6" Y="4.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAA=</HashCode>
+      <FileName>Models\AlphabetLetter.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="OOP_project.Models.Model">
+    <Position X="6.75" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAACAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAA=</HashCode>
+      <FileName>Models\Model.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="OOP_project.Models.RootModel">
+    <Position X="10.5" Y="4.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAACAA=</HashCode>
+      <FileName>Models\RootModel.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="OOP_project.Models.Word">
+    <Position X="15" Y="5.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AIAFAAAAgAABABAAAAAAAEEAAAAAAAQAAAAAQAAACCA=</HashCode>
+      <FileName>Models\Word.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="OOP_project.Models.WordDictionaryModel">
+    <Position X="8.5" Y="4.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAEAAAAAAAAAAAACACAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Models\WordDictionaryModel.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="OOP_project.Models.WordModel">
+    <Position X="13.25" Y="6" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAEAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAACA=</HashCode>
+      <FileName>Models\WordModel.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="OOP_project.Systems.AffixSystem">
+    <Position X="1" Y="9.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAIAAAAAAABAAAAAAAAAAQAAAAAAAAQABIIAAAAEAAE=</HashCode>
+      <FileName>Systems\AffixSystem.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="OOP_project.Systems.DictionarySystem" BaseTypeListCollapsed="true">
+    <Position X="8.75" Y="10" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAIAAAAAAABAAAAAAAAAAQAAAAAAAAQAAAAAAAAEAAA=</HashCode>
+      <FileName>Systems\DictionarySystem.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="OOP_project.Systems.PhoneticSystem" BaseTypeListCollapsed="true">
+    <Position X="6.5" Y="9.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAIAAAAAAABAAAAACAAAAQAAAAAAAAQAAAAAAAAEAAA=</HashCode>
+      <FileName>Systems\PhoneticSystem.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.562" Collapsed="true" />
+  </Class>
+  <Class Name="OOP_project.Systems.RootSystem">
+    <Position X="3.5" Y="9.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAIAAAAAAABAAAAGAAAAAQAAAAAAAAQAAAAAAAAEAAE=</HashCode>
+      <FileName>Systems\RootSystem.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="OOP_project.Systems.WordManager">
+    <Position X="13" Y="8" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AQAAAAAACAAAAAAAAAIAAAAAAAAAAAQAAAAAAACAAAE=</HashCode>
+      <FileName>Systems\WordManager.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="OOP_project.other.Language">
+    <Position X="15" Y="3" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAACAAAAAAAgAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>other\Language.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="OOP_project.Data.Database">
+    <Position X="13.25" Y="3" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAgAAAAAAAAAAAIAAAAAAAAAIAAAAAIAAAAABAAAAA=</HashCode>
+      <FileName>Data\Database.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Morpheme">
+    <Position X="5" Y="7" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAIAAAAAAACAAAAAgAAAAAAAAAAA=</HashCode>
+      <FileName>Generators\Morpheme.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="OOP_project.InitialSetupWindow">
+    <Position X="17" Y="3.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAgAgAAAA=</HashCode>
+      <FileName>InitialSetupWindow.xaml.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="Programowanie_Obiektowe_Project_Kyryniuk_Oleh_w73106.LibraryWindow">
+    <Position X="17" Y="6" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>EAABIMBQAIAIAAwEAEAAAEAAAAIAAARggYCAGQCCAAA=</HashCode>
+      <FileName>MainWindow.xaml.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Interface Name="OOP_project.Systems.I_CRUD&lt;T&gt;">
+    <Position X="7.75" Y="7.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAIAAAAAAABAAAAAAAAAAQAAAAAAAAAAAAAAAAAEAAA=</HashCode>
+      <FileName>Systems\I_CRUD.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>

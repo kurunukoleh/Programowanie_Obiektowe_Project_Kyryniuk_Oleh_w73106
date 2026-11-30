@@ -51,7 +51,7 @@ namespace Programowanie_Obiektowe_Project_Kyryniuk_Oleh_w73106
         private void LibraryWindow_Loaded(object sender, RoutedEventArgs e)
         {
             bool alphabetIsEmpty =
-                _database.GetRowCount("AlphabetLibrary") == 0;
+                _database.GetRowCount("AlphabetSymbols") == 0;
 
             bool affixesAreEmpty =
                 _database.GetRowCount("Affixes") == 0;
@@ -86,21 +86,41 @@ namespace Programowanie_Obiektowe_Project_Kyryniuk_Oleh_w73106
 
 
 
-       
+
+        private void SelectLastRow(DataGrid grid)
+        {
+            int count = grid.Items.Count;
+            if (count == 0)
+            {
+                grid.SelectedItem = null;
+                return;
+            }
+
+            int lastIndex = count - 1;
+            grid.SelectedIndex = lastIndex;
+            grid.ScrollIntoView(grid.Items[lastIndex]);
+        }
+
+
+
+
 
         private void LoadRoots()
         {
             RootsGrid.ItemsSource = _rootSystem.readtable();
+            SelectLastRow(RootsGrid);
         }
 
         private void LoadAffixes()
         {
             AffixesGrid.ItemsSource = _affixSystem.readtable();
+            SelectLastRow(WordsGrid);
         }
 
         private void LoadAlphabet()
         {
             LettersGrid.ItemsSource = _phonetic_system.readtable();
+            SelectLastRow(LettersGrid);
         }
 
 
@@ -114,13 +134,15 @@ namespace Programowanie_Obiektowe_Project_Kyryniuk_Oleh_w73106
 
             FormsGrid.ItemsSource = null;
             FormsGrid.ItemsSource = forms;
+
+            SelectLastRow(AffixesGrid);
         }
 
-        
+
 
         private void LoadDictionary()
         {
-            
+
 
             WordsGrid.ItemsSource = _dictionary_system.readtable();
         }
@@ -128,13 +150,13 @@ namespace Programowanie_Obiektowe_Project_Kyryniuk_Oleh_w73106
         private void RootsGrid_SelectionChanged(
             object sender,
             SelectionChangedEventArgs e)
-                {
-                    if (RootsGrid.SelectedItem is not DataRowView selected)
-                        return;
+        {
+            if (RootsGrid.SelectedItem is not DataRowView selected)
+                return;
 
-                    RootTextBox.Text = selected["Symbol"]?.ToString() ?? "";
-                    RootTranslateBox.Text = selected["Translation"]?.ToString() ?? "";
-                }
+            RootTextBox.Text = selected["Symbol"]?.ToString() ?? "";
+            RootTranslateBox.Text = selected["Translation"]?.ToString() ?? "";
+        }
 
 
         private void AddRoot_Click(object sender, RoutedEventArgs e)
@@ -243,7 +265,7 @@ namespace Programowanie_Obiektowe_Project_Kyryniuk_Oleh_w73106
             LoadAffixes();
         }
 
-        private void AddLetter_Click(object sender, RoutedEventArgs e) 
+        private void AddLetter_Click(object sender, RoutedEventArgs e)
         {
             string symbol = LetterTextBox.Text.Trim();
             string category = LetterCategoryComboBox.Text.Trim();
@@ -293,42 +315,42 @@ namespace Programowanie_Obiektowe_Project_Kyryniuk_Oleh_w73106
         private void AddForm_Click(
             object sender,
             RoutedEventArgs e)
-                {
-                    if (FormsGrid.SelectedItem is not WordModel selected)
-                    {
-                        MessageBox.Show("Wybierz formę do zapisania.");
-                        return;
-                    }
+        {
+            if (FormsGrid.SelectedItem is not WordModel selected)
+            {
+                MessageBox.Show("Wybierz formę do zapisania.");
+                return;
+            }
 
-                    string translation = FormTranslateBox.Text.Trim();
+            string translation = FormTranslateBox.Text.Trim();
 
-                    if (string.IsNullOrWhiteSpace(translation))
-                    {
-                        MessageBox.Show("Wprowadź tłumaczenie słowa.");
-                        return;
-                    }
+            if (string.IsNullOrWhiteSpace(translation))
+            {
+                MessageBox.Show("Wprowadź tłumaczenie słowa.");
+                return;
+            }
 
-                    try
-                    {
-                
-                        int? rootId = null;
+            try
+            {
 
-                        if (RootsGrid.SelectedItem is DataRowView root)
-                            rootId = Convert.ToInt32(root["Id"]);
+                int? rootId = null;
 
-                        _wordManager.SaveWordToDictionary(
-                            selected.Word,
-                            translation,
-                            rootId);
+                if (RootsGrid.SelectedItem is DataRowView root)
+                    rootId = Convert.ToInt32(root["Id"]);
 
-                        MessageBox.Show("Word saved to dictionary.");
-                    }
-                    catch (Exception ex)
-                    {
-                        MessageBox.Show(ex.Message, "Błąd");
-                    }
+                _wordManager.SaveWordToDictionary(
+                    selected.Word,
+                    translation,
+                    rootId);
 
-                    LoadDictionary();
+                MessageBox.Show("Word saved to dictionary.");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Błąd");
+            }
+
+            LoadDictionary();
         }
 
 
@@ -406,18 +428,18 @@ namespace Programowanie_Obiektowe_Project_Kyryniuk_Oleh_w73106
 
         private void GenerateFormsFromForm_Click(
         object sender, RoutedEventArgs e)
+        {
+            if (FormsGrid.SelectedItem is not WordModel selected)
             {
-                if (FormsGrid.SelectedItem is not WordModel selected)
-                {
-                    MessageBox.Show("Wybierz słowo.");
-                    return;
-                }
-
-                FormsGrid.ItemsSource = _wordManager.ReturnWordFormView(
-                    selected.Word,
-                    selected.GrammaticalRole,
-                    selected.RootTranslation);
+                MessageBox.Show("Wybierz słowo.");
+                return;
             }
+
+            FormsGrid.ItemsSource = _wordManager.ReturnWordFormView(
+                selected.Word,
+                selected.GrammaticalRole,
+                selected.RootTranslation);
+        }
 
         private void GenerateForms_Click(object sender, RoutedEventArgs e)
         {
@@ -471,7 +493,7 @@ namespace Programowanie_Obiektowe_Project_Kyryniuk_Oleh_w73106
         }
 
 
-        private void GenerateRoots_Click(object sender, RoutedEventArgs e) 
+        private void GenerateRoots_Click(object sender, RoutedEventArgs e)
         {
             _rootSystem.GenerateRoots();
             LoadRoots();
