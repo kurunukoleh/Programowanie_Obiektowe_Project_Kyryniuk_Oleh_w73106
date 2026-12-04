@@ -15,6 +15,11 @@ namespace OOP_project.Systems
             _database = database;
         }
 
+        protected override int GetRandomLength()
+        {
+            return Random.Shared.Next(1, 4);
+        }
+
 
 
         public void GenerateAffix()
@@ -30,7 +35,7 @@ namespace OOP_project.Systems
             int affixTypeId =
                 GetRandomId(connection, "AffixType");
 
-            string affix = GenerateMorpheme(_random.Next(2, 10));
+            string affix = GenerateMorpheme();
 
             using var command = new SqliteCommand(
                 @"INSERT INTO Affixes

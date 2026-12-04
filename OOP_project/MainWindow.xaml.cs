@@ -114,7 +114,7 @@ namespace Programowanie_Obiektowe_Project_Kyryniuk_Oleh_w73106
         private void LoadAffixes()
         {
             AffixesGrid.ItemsSource = _affixSystem.readtable();
-            SelectLastRow(WordsGrid);
+            SelectLastRow(AffixesGrid);
         }
 
         private void LoadAlphabet()
@@ -135,7 +135,7 @@ namespace Programowanie_Obiektowe_Project_Kyryniuk_Oleh_w73106
             FormsGrid.ItemsSource = null;
             FormsGrid.ItemsSource = forms;
 
-            SelectLastRow(AffixesGrid);
+            SelectLastRow(FormsGrid);
         }
 
 
@@ -145,6 +145,7 @@ namespace Programowanie_Obiektowe_Project_Kyryniuk_Oleh_w73106
 
 
             WordsGrid.ItemsSource = _dictionary_system.readtable();
+            SelectLastRow(WordsGrid);
         }
 
         private void RootsGrid_SelectionChanged(

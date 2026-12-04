@@ -15,7 +15,13 @@ namespace OOP_project.Systems
             _database = database;
         }
 
-        
+
+        protected override int GetRandomLength()
+        {
+            return Random.Shared.Next(3, 8);
+        }
+
+
 
         public void GenerateRoots(int count = 1)
         {
@@ -40,7 +46,7 @@ namespace OOP_project.Systems
 
             for (int i = 0; i < count; i++)
             {
-                parameter.Value = GenerateMorpheme(_random.Next(2, 15));
+                parameter.Value = GenerateMorpheme();
                 command.ExecuteNonQuery();
             }
 
