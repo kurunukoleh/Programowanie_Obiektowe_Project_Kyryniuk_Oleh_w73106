@@ -43,7 +43,26 @@ namespace OOP_project.Systems
         }
 
 
+        //public List<string> ReturnAlphabetSymbolsTypes()
+        //{
+        //    var types = new List<string>() ;
+        //    using var connection = _database.GetConnection();
 
+
+        //    using var command = new SqliteCommand(
+        //        "SELECT DISTINCT Category FROM AlphabetSymbols;",
+        //        connection);
+
+        //    using var reader = command.ExecuteReader();
+
+        //    while (reader.Read())
+        //    {
+        //        types.Add(reader.GetString(0));
+        //    }
+
+        //    return types;
+
+        //}
 
 
 

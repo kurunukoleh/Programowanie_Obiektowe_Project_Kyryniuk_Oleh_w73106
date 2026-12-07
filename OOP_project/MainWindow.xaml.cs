@@ -496,7 +496,21 @@ namespace Programowanie_Obiektowe_Project_Kyryniuk_Oleh_w73106
 
         private void GenerateRoots_Click(object sender, RoutedEventArgs e)
         {
-            _rootSystem.GenerateRoots();
+            try
+            {
+                _rootSystem.GenerateRoots();
+            }
+            catch (InvalidOperationException ex)
+            {
+                MessageBox.Show(
+                    ex.Message,
+                    "Generation error",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning
+                );
+            }
+
+
             LoadRoots();
         }
         private void LibraryTabs_SelectionChanged(object sender, System.Windows.Controls.SelectionChangedEventArgs e) { }
